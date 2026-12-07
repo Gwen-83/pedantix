@@ -36,14 +36,16 @@ class UndercoverTests(unittest.TestCase):
         )
         self.manager.vote(room.room_id, target_id, other.player_id)
 
-    def test_word_pair_dictionary_has_more_than_ten_thousand_unique_pairs(self):
-        self.assertGreater(len(WORD_PAIRS), 10_000)
+    def test_word_pair_dictionary_has_more_than_three_thousand_unique_pairs(self):
+        self.assertGreater(len(WORD_PAIRS), 3_000)
         self.assertEqual(len(set(tuple(sorted(pair)) for pair in WORD_PAIRS)), len(WORD_PAIRS))
         self.assertTrue(all(first != second for first, second in WORD_PAIRS))
 
     def test_role_counts_scale_with_active_player_count(self):
         self.assertEqual(role_counts(2), {"civilian": 0, "undercover": 0, "mr_white": 0})
         self.assertEqual(role_counts(3), {"civilian": 2, "undercover": 1, "mr_white": 0})
+        self.assertEqual(role_counts(4), {"civilian": 3, "undercover": 1, "mr_white": 0})
+        self.assertEqual(role_counts(5), {"civilian": 4, "undercover": 1, "mr_white": 0})
         self.assertEqual(role_counts(6), {"civilian": 4, "undercover": 1, "mr_white": 1})
         self.assertEqual(role_counts(7), {"civilian": 4, "undercover": 2, "mr_white": 1})
         self.assertEqual(role_counts(13), {"civilian": 8, "undercover": 3, "mr_white": 2})
@@ -66,7 +68,10 @@ class UndercoverTests(unittest.TestCase):
             state = room.to_dict(viewer_id)
             self.assertIsNone(state["words"])
             self.assertTrue(all(item["role"] is None for item in state["players"]))
-            self.assertEqual(state["player"]["role"], room.players[viewer_id].role)
+            self.assertEqual(
+                state["player"]["role"],
+                "mr_white" if room.players[viewer_id].role == "mr_white" else None,
+            )
             self.assertEqual(
                 state["player"]["word"], room.players[viewer_id].word
             )

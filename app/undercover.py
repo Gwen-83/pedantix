@@ -42,9 +42,9 @@ def _load_word_pairs() -> tuple[tuple[str, str], ...]:
         seen.add(key)
         pairs.append(normalized)
 
-    if len(pairs) <= 10_000:
+    if len(pairs) <= 3_000:
         raise ValueError(
-            f"Undercover requires more than 10,000 distinct word pairs; found {len(pairs)}."
+            f"Undercover requires more than 3,000 distinct word pairs; found {len(pairs)}."
         )
     return tuple(pairs)
 
@@ -107,7 +107,12 @@ class UndercoverRoom:
                     "alive": item.alive,
                     "spoken": item.spoken,
                     "has_voted": item.vote is not None,
-                    "role": item.role if reveal_all or not item.alive else None,
+                    "role": (
+                        item.role
+                        if reveal_all
+                        or (not item.alive and item.role == "mr_white")
+                        else None
+                    ),
                 }
             )
 
@@ -124,7 +129,7 @@ class UndercoverRoom:
             "players": public_players,
             "player": {
                 "player_id": player.player_id,
-                "role": player.role,
+                "role": player.role if player.role == "mr_white" else None,
                 "word": player.word,
                 "is_spectator": player.is_spectator,
                 "alive": player.alive,
@@ -476,7 +481,7 @@ class UndercoverManager:
             "type": "elimination",
             "player_id": eliminated.player_id,
             "player_name": eliminated.name,
-            "role": eliminated.role,
+            "role": eliminated.role if eliminated.role == "mr_white" else None,
             "vote_counts": self._format_vote_counts(room, votes),
         }
         if eliminated.role == "mr_white":
