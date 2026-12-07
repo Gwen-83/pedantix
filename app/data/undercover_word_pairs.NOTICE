@@ -1,6 +1,4 @@
-Undercover word pairs are selected from WOLF (Wordnet Libre du Français) synsets
-and filtered using the bundled French frWaC word embeddings.
-
-WOLF source, revision, citation, and license details are in french_wordnet.NOTICE
-and french_wordnet.LICENSE. The pair list can be regenerated with
+Undercover word pairs are built from a curated set of simple everyday French themes.
+Each theme contains understandable, distinct words such as animals, food, objects,
+family members, sports, or places. The pair list can be regenerated with
 scripts/build_undercover_word_pairs.py.

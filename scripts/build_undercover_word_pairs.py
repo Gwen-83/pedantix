@@ -15,7 +15,7 @@ PAIR_COUNT = 4_000
 THEMES = {
     "fruits": "pomme poire peche fraise framboise cerise raisin melon orange citron banane ananas kiwi mangue prune abricot",
     "legumes": "carotte pomme terre tomate courgette concombre aubergine poivron salade radis navet chou brocoli epinard haricot lentille",
-    "animaux": "chat chien cheval lapin loup renard ours lion tigre singe elephant girafe zbre cerf panda",
+    "animaux": "chat chien cheval lapin loup renard ours lion tigre singe elephant girafe zebre cerf panda",
     "oiseaux": "aigle pigeon pie corbeau hibou chouette moineau perroquet canard oie cygne hirondelle autruche poule coq",
     "poissons": "requin baleine dauphin saumon thon truite crevette homard crabe poulpe seiche meduse carpe sardine cabillaud",
     "insectes": "abeille guepe fourmi papillon moustique mouche libellule scarabee criquet cafard termite chenille araignee",
@@ -44,7 +44,7 @@ THEMES = {
     "meteo": "soleil lune nuage pluie neige vent orage éclair tonnerre grele froid chaleur",
     "sports": "foot rugby tennis basket volley golf natation course velo ski boxe judo danse escalade",
     "sport_objets": "ballon raquette filet but balle baton casque maillot chausson gant",
-    "jeux": "cartes des dames echecs loto puzzle sudoku domino billes cerfvolant lego",
+    "jeux": "cartes dames echecs loto puzzle sudoku domino billes cerfvolant lego",
     "musique": "chant flute guitare piano violon batterie trompette tambour saxophone harpe accord melodie rythme",
     "media": "radio tele journal revue livre magazine film serie pub musique chanson photo video",
     "cinema": "film acteur actrice scene ecran camera son image genre comedie drame cartoon",
